@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stayton Notary Services | Mobile Notary & Loan Signing (DFW)</title>
+  <meta name="description" content="Stayton Notary Services — Mobile Notary & Loan Signing Agent serving Dallas–Fort Worth. Fast, professional, and convenient. Pay in person; no online payments.">
+  <meta name="theme-color" content="#0b1a33" />
+  <style>
+    :root{
+      --navy:#0b1a33; /* deep navy */
+      --navy-600:#11264d;
+      --gold:#d4af37; /* classic gold */
+      --gold-600:#b8941d;
+      --ink:#0f172a; /* text */
+      --muted:#64748b; /* secondary text */
+      --bg:#f8fafc; /* page bg */
+      --card:#ffffff;
+      --shadow: 0 10px 25px rgba(2,6,23,.08);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    a{color:var(--navy)}
+    .container{max-width:1120px;margin-inline:auto;padding:0 20px}
+    /* Header */
+    .topbar{background:var(--navy);color:#fff}
+    .topbar .container{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:10px 20px}
+    .topbar a{color:#fff;text-decoration:none}
+    .badge{background:var(--gold);color:#1a1a1a;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px}
+
+    header{position:sticky;top:0;background:#fff;z-index:50;box-shadow:0 2px 10px rgba(2,6,23,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand img{height:44px;width:auto;border-radius:10px;object-fit:contain;background:#fff}
+    .brand strong{font-size:18px;color:var(--navy)}
+    .actions{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 14px;border:1px solid var(--navy);text-decoration:none;font-weight:600}
+    .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .btn.ghost{background:#fff;color:var(--navy)}
+
+    /* Dropdown Nav */
+    .menu{display:flex;gap:6px;align-items:center}
+    .menu > li{position:relative;list-style:none}
+    .menu > li > button,.menu > li > a{border:0;background:transparent;padding:10px 12px;border-radius:10px;font-weight:600;color:var(--navy);cursor:pointer}
+    .menu > li:hover > button,.menu > li:hover > a{background:#f2f5fb}
+    .dropdown{position:absolute;top:100%;left:0;min-width:240px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none}
+    .dropdown a{display:flex;gap:10px;padding:10px;border-radius:10px;color:var(--ink);text-decoration:none}
+    .dropdown a:hover{background:#f8fafc}
+    .menu > li.open > .dropdown{display:block}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg,var(--navy),#0d1f3d);color:#fff}
+    .hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:64px 20px}
+    .hero h1{font-size:42px;line-height:1.15;margin:0 0 12px}
+    .accent{color:var(--gold)}
+    .hero p{color:#e6eaf3;font-size:18px}
+    .hero .card{background:#0f2346;border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:0 10px 35px rgba(0,0,0,.25)}
+
+    /* Sections */
+    section{padding:56px 0}
+    h2{font-size:30px;margin:0 0 16px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width: 900px){
+      .hero .container{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+      .menu{display:none}
+      .menu.mobile{display:block}
+    }
+
+    /* Cards */
+    .card{background:var(--card);border:1px solid #eef1f5;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+    /* Pricing Table */
+    table{width:100%;border-collapse:separate;border-spacing:0}
+    thead th{background:var(--navy);color:#fff;text-align:left;padding:14px;font-size:14px}
+    tbody td{background:#fff;border-bottom:1px solid #e5e7eb;padding:14px}
+    tbody tr:last-child td{border-bottom:none}
+    .price{white-space:nowrap;font-weight:800;color:var(--navy)}
+
+    /* Footer */
+    footer{background:var(--navy);color:#dce3ee}
+    footer a{color:#fff}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+    @media (max-width: 900px){.footer-grid{grid-template-columns:1fr}}
+
+    /* Utility */
+    .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:6px 12px}
+    .gold{color:var(--gold)}
+    .note{font-size:14px;color:var(--muted)}
+    .highlight{background:linear-gradient(90deg,rgba(212,175,55,.18),rgba(212,175,55,.04));padding:2px 6px;border-radius:8px}
+  </style>
+</head>
+<body>
+  <!-- Top contact strip -->
+  <div class="topbar">
+    <div class="container">
+      <div class="pill" aria-label="In‑person payments only">
+        <span class="gold">●</span> Pay in person — cash or card accepted
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="tel:+16828889241">Call 682‑888‑9241</a>
+        <a class="btn ghost" href="sms:+16828889241">Text us</a>
+        <a class="btn primary" href="mailto:staytoncory6@gmail.com?subject=Notary%20Request">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <header>
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="#">
+        <!-- Replace logo.png with your actual file name -->
+        <img src="logo.png" alt="Stayton Notary Services logo" onerror="this.style.display='none'" />
+        <strong>Stayton Notary Services</strong>
+      </a>
+      <ul class="menu" id="desktopMenu">
+        <li>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Services ▾</button>
+          <div class="dropdown" role="menu" aria-label="Services submenu">
+            <a href="#services"><span>General Notary</span></a>
+            <a href="#loan-signing"><span>Loan Signing (Real Estate)</span></a>
+            <a href="#mobile"><span>Mobile & After‑Hours</span></a>
+            <a href="#coverage"><span>Coverage Area</span></a>
+          </div>
+        </li>
+        <li>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Resources ▾</button>
+          <div class="dropdown" role="menu" aria-label="Resources submenu">
+            <a href="#pricing"><span>Pricing</span></a>
+            <a href="#faqs"><span>FAQs</span></a>
+            <a href="#contact"><span>Contact</span></a>
+          </div>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Book Now</a></li>
+      </ul>
+      <!-- mobile compact menu trigger -->
+      <button class="btn ghost" id="mobileToggle" aria-controls="mobileNav" aria-expanded="false">Menu</button>
+    </nav>
+    <nav class="container menu mobile" id="mobileNav" hidden>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#faqs">FAQs</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div>
+        <div class="badge" aria-hidden="true">DFW • Mobile Notary</div>
+        <h1>Professional <span class="accent">Notary & Loan Signing</span> — On Time, Every Time.</h1>
+        <p>Serving North Richland Hills and the greater Dallas–Fort Worth area. Flexible scheduling, after‑hours availability, and clear pricing. <span class="highlight">Pay in person — no online payments.</span></p>
+        <div class="actions" style="margin-top:14px">
+          <a class="btn primary" href="#contact">Schedule Now</a>
+          <a class="btn ghost" href="#pricing">See Pricing</a>
+        </div>
+      </div>
+      <div class="card">
+        <strong class="kicker">Quick Info</strong>
+        <ul>
+          <li>Commissioned Texas Notary Public • Loan Signing Agent (LLS/NNA)</li>
+          <li>Same‑day mobile appointments available</li>
+          <li>Government ID required • No legal advice given</li>
+          <li>Travel fees apply outside core zone</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section id="services">
+    <div class="container">
+      <h2>Services</h2>
+      <p class="muted">Clear, straightforward services with in‑person payment.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <strong>General Notarization</strong>
+          <p>Jurats, acknowledgments, oaths/affirmations, affidavits, and more.</p>
+        </div>
+        <div class="card" id="loan-signing">
+          <strong>Loan Signing (Real Estate)</strong>
+          <p>Buyer/Seller packages, Refinance, HELOC, and related documents.</p>
+        </div>
+        <div class="card" id="mobile">
+          <strong>Mobile & After‑Hours</strong>
+          <p>We come to you — homes, hospitals, offices. Evening/weekend availability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2>Pricing</h2>
+      <p class="note">Texas‑allowed maximums apply where relevant. Travel fees shown cover local zone; long‑distance quoted case‑by‑case.</p>
+      <div class="card">
+        <table role="table" aria-label="Pricing table">
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Description</th>
+              <th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>General Notary</td>
+              <td>Standard notarization (per signature)</td>
+              <td class="price">$10</td>
+            </tr>
+            <tr>
+              <td>Loan Signing (Full Package)</td>
+              <td>Buyer/Seller, Refi, HELOC — print/scanback included</td>
+              <td class="price">$150</td>
+            </tr>
+            <tr>
+              <td>Mobile Travel Fee</td>
+              <td>Within 25 miles of NRH</td>
+              <td class="price">$25</td>
+            </tr>
+            <tr>
+              <td>After‑Hours / Emergency</td>
+              <td>Outside 8am–7pm or urgent same‑day</td>
+              <td class="price">$50</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:10px">Payment collected <strong>in person</strong> (cash or card). No online payments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coverage Area -->
+  <section id="coverage">
+    <div class="container">
+      <h2>COVERAGE AREA</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <strong>Core Zone</strong>
+          <p>North Richland Hills, Hurst, Euless, Bedford, Colleyville, Keller, Grapevine.</p>
+          <strong>Extended Zone</strong>
+          <p>Fort Worth, Arlington, Irving, Dallas, Frisco, Plano (added travel fees may apply).</p>
+        </div>
+        <div class="card">
+          <strong>Base Location</strong>
+          <p>8500 Harwood Rd, Apt. 6718, North Richland Hills, TX 76180</p>
+          <a class="btn ghost" href="https://maps.google.com/?q=8500+Harwood+Rd+North+Richland+Hills+TX+76180" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faqs">
+    <div class="container">
+      <h2>FAQs</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <strong>What ID is required?</strong>
+          <p>Valid government‑issued photo ID (driver’s license, passport, state ID).
+          </p>
+        </div>
+        <div class="card">
+          <strong>Can you give legal advice?</strong>
+          <p>No. We can identify signers and complete notarial acts, but we cannot provide legal advice.</p>
+        </div>
+        <div class="card">
+          <strong>Do you accept online payments?</strong>
+          <p>No. We collect payment <em>in person</em> — cash or card.</p>
+        </div>
+        <div class="card">
+          <strong>What if I need after hours?</strong>
+          <p>We offer evening/weekend appointments. An after‑hours fee may apply.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Stayton Notary</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <p>We’re a DFW‑based mobile notary and loan signing service focused on punctuality, professionalism, and clear communication. Whether it’s a general notarization or a full real‑estate package, we make the process smooth and stress‑free.</p>
+          <ul>
+            <li>Texas Commissioned Notary Public</li>
+            <li>Loan Signing Agent (LLS/NNA)</li>
+            <li>Background‑screened, E&O insured</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p><strong>Contact</strong><br />
+            Phone: <a href="tel:+16828889241">(682) 888‑9241</a><br />
+            Email: <a href="mailto:staytoncory6@gmail.com">staytoncory6@gmail.com</a><br />
+            Address: 8500 Harwood Rd, Apt. 6718, North Richland Hills, TX 76180
+          </p>
+          <p class="note">Business hours: 8:00 AM – 7:00 PM (after‑hours available by request)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2>Book an Appointment</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <p>Send a quick message and we’ll confirm your time by text or email.</p>
+          <form onsubmit="return handleContact(event)" aria-label="Contact form">
+            <label>Name<br><input required type="text" name="name" placeholder="Your full name" style="width:100%;padding:12px;border:1px solid #dbe1ea;border-radius:10px"></label><br><br>
+            <label>Email<br><input required type="email" name="email" placeholder="you@example.com" style="width:100%;padding:12px;border:1px solid #dbe1ea;border-radius:10px"></label><br><br>
+            <label>Phone<br><input required type="tel" name="phone" placeholder="(###) ###‑####" style="width:100%;padding:12px;border:1px solid #dbe1ea;border-radius:10px"></label><br><br>
+            <label>Details<br><textarea name="message" rows="4" placeholder="Document type, preferred time, location..." style="width:100%;padding:12px;border:1px solid #dbe1ea;border-radius:10px"></textarea></label><br><br>
+            <button class="btn primary" type="submit">Send Request</button>
+            <p class="note" style="margin-top:8px">Submits via your email app (no online payment).</p>
+          </form>
+        </div>
+        <div class="card">
+          <p><strong>Faster options</strong></p>
+          <div class="actions">
+            <a class="btn primary" href="tel:+16828889241">Call Now</a>
+            <a class="btn ghost" href="sms:+16828889241">Text Now</a>
+            <a class="btn ghost" href="mailto:staytoncory6@gmail.com?subject=Notary%20Request">Email</a>
+          </div>
+          <p class="note" style="margin-top:10px">We reply quickly during business hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="padding:32px 20px">
+      <div class="footer-grid">
+        <div>
+          <strong>Stayton Notary Services</strong>
+          <p>Mobile Notary & Loan Signing • Dallas–Fort Worth</p>
+          <p class="note">No online payments — all payments collected in person.</p>
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <p><a href="tel:+16828889241">(682) 888‑9241</a><br>
+          <a href="mailto:staytoncory6@gmail.com">staytoncory6@gmail.com</a></p>
+        </div>
+        <div>
+          <strong>Location</strong>
+          <p>8500 Harwood Rd, Apt. 6718<br>North Richland Hills, TX 76180</p>
+        </div>
+      </div>
+      <p class="note">© <span id="year"></span> Stayton Notary Services. All rights reserved. Not a law firm. No legal advice provided.</p>
+    </div>
+  </footer>
+
+  <!-- JSON‑LD (LocalBusiness / Notary) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Notary",
+    "name": "Stayton Notary Services",
+    "image": "logo.png",
+    "telephone": "+1-682-888-9241",
+    "email": "staytoncory6@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "8500 Harwood Rd, Apt. 6718",
+      "addressLocality": "North Richland Hills",
+      "addressRegion": "TX",
+      "postalCode": "76180",
+      "addressCountry": "US"
+    },
+    "areaServed": "Dallas–Fort Worth Metroplex",
+    "url": "https://example.com",
+    "paymentAccepted": "Cash, Credit Card",
+    "openingHours": "Mo-Su 08:00-19:00"
+  }
+  </script>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Desktop dropdowns (keyboard & click)
+    const desktopMenu = document.getElementById('desktopMenu');
+    desktopMenu?.querySelectorAll('li > button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const li = btn.parentElement;
+        const expanded = li.classList.toggle('open');
+        btn.setAttribute('aria-expanded', expanded);
+        // close siblings
+        desktopMenu.querySelectorAll('li').forEach(sib => { if(sib!==li) {sib.classList.remove('open'); sib.querySelector('button')?.setAttribute('aria-expanded','false');} });
+      });
+    });
+    document.addEventListener('click', (e)=>{
+      if(!desktopMenu.contains(e.target)){
+        desktopMenu.querySelectorAll('li').forEach(li=>{li.classList.remove('open'); li.querySelector('button')?.setAttribute('aria-expanded','false');});
+      }
+    });
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileToggle.addEventListener('click', ()=>{
+      const isHidden = mobileNav.hasAttribute('hidden');
+      if(isHidden) mobileNav.removeAttribute('hidden'); else mobileNav.setAttribute('hidden','');
+      mobileToggle.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    // Contact form handler — opens mailto with prefilled body (no servers, no online payments)
+    function handleContact(ev){
+      ev.preventDefault();
+      const f = ev.target;
+      const name = encodeURIComponent(f.name.value.trim());
+      const email = encodeURIComponent(f.email.value.trim());
+      const phone = encodeURIComponent(f.phone.value.trim());
+      const msg = encodeURIComponent(f.message.value.trim());
+      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0APhone: ${phone}%0D%0ADetails: ${msg}`;
+      const mail = `mailto:staytoncory6@gmail.com?subject=New%20Notary%20Request%20-%20${name}&body=${body}`;
+      window.location.href = mail;
+      return false;
+    }
+    window.handleContact = handleContact;
+  </script>
+</body>
+</html>
